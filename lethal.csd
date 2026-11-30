@@ -8,6 +8,7 @@
 </CsOptions>
 <CsInstruments>
 ; Initialize the global variables. 
+
 sr = 44100
 ksmps = 32
 nchnls = 2

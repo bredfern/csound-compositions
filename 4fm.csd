@@ -122,10 +122,8 @@ endin
 ; SECTION 1: Algorithm 1 (Serial Cascade Stack: Op4 -> Op3 -> Op2 -> Op1)
 ; Demonstrating changes in Modulation Index (Bright / Metallic Timbre)
 ; --------------------------------------------------------------------
-; i1  Start  Dur   Amp   Freq   Algo  R1  R2  R3  R4   I1    I2    I3    I4   Pan
-i 1   0.0    2.0   0.6   220    1     1.0 1.0 1.0 1.0  1.0   0.5   0.5   0.2  0.5 ; Soft stack
-i 1   2.2    2.0   0.6   220    1     1.0 1.0 1.0 1.0  1.0   2.0   1.5   1.0  0.5 ; Medium bright stack
-i 1   4.4    2.5   0.6   220    1     1.0 1.0 1.0 1.0  1.0   5.0   4.0   3.0  0.5 ; Complex, harsh/bright stack
+
+i 1   0.0    3.0   0.6   220    1     1.0 1.0 1.0 1.0  1.0   5.0   4.0   3.0  0.5 ; Complex, harsh/bright stack
 
 ; --------------------------------------------------------------------
 ; SECTION 2: Non-integer Ratios (Metallic / Bell / Gong Timbres)
@@ -137,25 +135,44 @@ i 1   10.5   3.0   0.7   146.83 1     1.0 0.5   3.5  7.1   1.0 4.0   2.0   1.2  
 ; SECTION 3: Algorithm 2 (Parallel Pairs: [Op4->Op3] + [Op2->Op1])
 ; Electric Piano / Dual Tone Sounds
 ; --------------------------------------------------------------------
-i 1   14.0   2.0   0.7   261.63 2     1.0 1.0 1.0 14.0  1.0 1.0   1.0   3.0  0.5 ; FM E-Piano C4
-i 1   16.2   2.0   0.7   329.63 2     1.0 1.0 1.0 14.0  1.0 1.0   1.0   3.0  0.5 ; FM E-Piano E4
-i 1   18.4   2.5   0.7   392.00 2     1.0 1.0 1.0 14.0  1.0 1.0   1.0   3.0  0.5 ; FM E-Piano G4
+; 1   14.0   2.0   0.7   261.63 2     1.0 1.0 1.0 14.0  1.0 1.0   1.0   3.0  0.5 ; FM E-Piano C4
+;i 1   16.2   2.0   0.7   329.63 2     1.0 1.0 1.0 14.0  1.0 1.0   1.0   3.0  0.5 ; FM E-Piano E4
+;i 1   18.4   2.5   0.7   392.00 2     1.0 1.0 1.0 14.0  1.0 1.0   1.0   3.0  0.5 ; FM E-Piano G4
 
 ; --------------------------------------------------------------------
 ; SECTION 4: Algorithm 3 (3 Modulators into 1 Carrier: [Op4+Op3+Op2] -> Op1)
 ; Rich Brass / Multi-harmonic Modulation
 ; --------------------------------------------------------------------
-i 1   21.2   2.5   0.8   130.81 3     1.0 2.0 3.0 4.0   1.0 1.5   1.0   0.8  0.4 ; FM Brass C3
-i 1   24.0   2.5   0.8   196.00 3     1.0 2.0 3.0 4.0   1.0 1.5   1.0   0.8  0.6 ; FM Brass G3
+;i 1   21.2   2.5   0.8   130.81 3     1.0 2.0 3.0 4.0   1.0 1.5   1.0   0.8  0.4 ; FM Brass C3
+;i 1   24.0   2.5   0.8   196.00 3     1.0 2.0 3.0 4.0   1.0 1.5   1.0   0.8  0.6 ; FM Brass G3
 
 ; --------------------------------------------------------------------
 ; SECTION 5: Algorithm 4 (Additive / 4 Parallel Operators)
 ; Organ / Additive Harmonics
 ; --------------------------------------------------------------------
-i 1   27.0   3.0   0.7   220.00 4     1.0 2.0 3.0 4.0   1.0 0.8   0.6   0.4  0.5 ; Harmonic Organ Drawbars
+; i 1   27.0   3.0   0.7   220.00 4     1.0 2.0 3.0 4.0   1.0 0.8   0.6   0.4  0.5 ; Harmonic Organ Drawbars
 
 e
 </CsScore>
 
 </CsoundSynthesizer>
 
+
+
+<bsbPanel>
+ <label>Widgets</label>
+ <objectName/>
+ <x>100</x>
+ <y>100</y>
+ <width>320</width>
+ <height>240</height>
+ <visible>true</visible>
+ <uuid/>
+ <bgcolor mode="background">
+  <r>240</r>
+  <g>240</g>
+  <b>240</b>
+ </bgcolor>
+</bsbPanel>
+<bsbPresets>
+</bsbPresets>

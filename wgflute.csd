@@ -31,13 +31,15 @@ endin
 <CsScore>
 f 1 0 16384 10 1		;sine wave
 
-i 1 0 2 0.001 200		;more air jet
-i 1 + 2 0.001 140 
-i 1 . 3 0.003 230
-i 1 . 1 0.002 300
+i 1 0 2 0.001 20		;more air jet
+i 1 + 2 0.001 40 
+i 1 . 3 0.003 30
+i 1 . 1 0.002 10
 e
 </CsScore>
 </CsoundSynthesizer>
+
+
 
 <bsbPanel>
  <label>Widgets</label>

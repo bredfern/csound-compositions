@@ -1,98 +1,80 @@
 <CsoundSynthesizer>
 <CsOptions>
-; Send audio output to your default soundcard
-;-odac 
--odac -d -m0d --midi-key-cps=4 --midi-velocity-amp=5 -F assets/conch.mid
+-odac ; Output directly to the audio soundcard
 </CsOptions>
-
 <CsInstruments>
+
 sr = 44100
 ksmps = 32
 nchnls = 2
 0dbfs = 1.0
 
-instr 1 ; Conch Trumpet / Horn Sound
-    iDur = p3          ; Duration (3.5 seconds)
-    iBaseNote = p4     ; MIDI Note (60)
-    iAmp = p5          ; Amplitude (0.8)
+; Global reverb send bus
+gaSend init 0
+
+instr 1 ; Conch Shell Synthesizer (Bright Brass Tuning)
+    iAmp = p4
+    iFreq = p5
     
-    ; --- Envelope ---
-    ; sustain: dur * 0.8 (2.8s), release: dur * 0.2 (0.7s)
-    iSustain = iDur * 0.8
-    iRelease = iDur * 0.2
-    aEnv linseg 0, 0.01, iAmp, iSustain - 0.01, iAmp, iRelease, 0
+    ; Fast attack and short release for rapid articulation
+    kEnv = madsr(0.02, 0.1, 0.8, 0.2)
     
-    ; --- Vibrato / Pitch Modulation ---
-    ; depth: 0.15, rate: 5 Hz
-    kVib poscil 0.15, 5
+    ; Subtle lip vibrato
+    kVib = poscil(0.015, 4.5) 
+    kPitch = iFreq * (1 + kVib)
+
+    ; High FM modulation index for bright brassy harmonics
+    kModIndex = 2.0 + (kEnv * 4.0)
+    aModulator = poscil(iFreq * kModIndex, kPitch)
+    aCarrier = poscil(iAmp, kPitch + aModulator)
     
-    ; Frequencies with vibrato offset applied
-    kFreq1 = cpsmidinn(iBaseNote - 0.03 + kVib)
-    kFreq2 = cpsmidinn(iBaseNote + 0.03 + kVib)
-    kFreq3 = cpsmidinn(iBaseNote + kVib)
+    ; Subtle upper-mid lip friction noise
+    aNoise = noise(iAmp * 0.015, 0)
+    aBreath = reson(aNoise, 2500, 500)
     
-    ; --- Oscillators ---
-    ; Osc 1: Primary Sawtooth (vco2 mode 0)
-    a1 vco2 1.0, kFreq1, 0 
+    aSignal = aCarrier + aBreath
     
-    ; Osc 2: Supersaw 
-    ; Approximated with two slightly detuned sawtooth oscillators
-    a2a vco2 0.5, cpsmidinn(iBaseNote + 0.03 + 0.06 + kVib), 0
-    a2b vco2 0.5, cpsmidinn(iBaseNote + 0.03 - 0.06 + kVib), 0
-    a2 = a2a + a2b
+    ; Opened low-pass filter to preserve upper shell formants
+    aFiltered = moogladder(aSignal, 6500, 0.1)
+    aOut = aFiltered * kEnv
     
-    ; Osc 3: Narrow Pulse (amp: 0.5, pulse width: 0.45, vco2 mode 2)
-    a3 vco2 0.5, kFreq3, 2, 0.45 
-    
-    ; Mix the oscillators to prevent clipping
-    aMix = (a1 + a2 + a3) / 3.0
-    
-    ; --- Low-Pass Filter Automation ---
-    ; Sonic Pi cutoffs (20-88) are MIDI notes (approx 31Hz - 1.3kHz).
-    ; We automate a sweep mimicking the 'cutoff_slide' through the horn.
-    kCutoff expseg 1000, iDur, 400
-    aFilt moogladder aMix, kCutoff, 0.2
-    
-    ; Apply amplitude envelope
-    aOut = aFilt * aEnv
-    
-    ; --- Reverb ---
-    ; room: 0.6, mix: 0.35 (Freeverb takes a dry/wet ratio)
-    aRevL, aRevR freeverb aOut, aOut, 0.6, 0.5
-    
-    aMixL = (aOut * 0.65) + (aRevL * 0.35)
-    aMixR = (aOut * 0.65) + (aRevR * 0.35)
-    
-    ; Stereo output
-    outs aMixL, aMixR
+    ; Dry output and global reverb send
+    outs aOut * 0.7, aOut * 0.7
+    gaSend = gaSend + (aOut * 0.5)
 endin
+
+instr 99 ; Global Reverb (Open-Air Dock Acoustics)
+    aRevL, aRevR reverbsc gaSend, gaSend, 0.78, 7000
+    outs aRevL, aRevR
+    clear gaSend
+endin
+
 </CsInstruments>
-
 <CsScore>
-; p1=instr, p2=start, p3=duration, p4=MIDI note, p5=Amplitude
-; Plays the note twice (mimicking a live_loop cycle with sleep dur + 0.5)
+; Set global tempo to 160 BPM
+t 0 160 
 
-; Start at 0s, dur 3.5s, Note 60, Amp 0.8
-i 1 0.0 3.5 60 0.8
+; Keep global reverb active through the final decay tail
+i 99 0 12
 
-; Loop starts over at dur (3.5) + 0.5 = 4.0s
-i 1 4.0 3.5 60 0.8
+; p1: instr | p2: start (beats) | p3: duration (beats) | p4: amplitude | p5: frequency (Hz)
+
+; Measure 1: Alternating trill
+i 1 0.00 0.40 0.5 783.99 ; G5
+i 1 0.50 0.40 0.5 739.99 ; Gb5
+i 1 1.00 0.40 0.5 783.99 ; G5
+i 1 1.50 0.40 0.5 739.99 ; Gb5
+i 1 2.00 0.40 0.5 783.99 ; G5
+i 1 2.50 0.40 0.5 739.99 ; Gb5
+i 1 3.00 0.40 0.5 783.99 ; G5
+i 1 3.50 0.40 0.5 739.99 ; Gb5
+
+; Measure 2: Descending run
+i 1 4.00 0.40 0.5 698.46 ; F5
+i 1 4.50 0.40 0.5 622.25 ; Eb5
+i 1 5.00 0.40 0.5 587.33 ; D5
+i 1 5.50 0.40 0.5 523.25 ; C5
+i 1 6.00 0.40 0.5 493.88 ; B4
+i 1 6.50 1.00 0.5 523.25 ; C5 (Held note)
 </CsScore>
 </CsoundSynthesizer>
-<bsbPanel>
- <label>Widgets</label>
- <objectName/>
- <x>100</x>
- <y>100</y>
- <width>320</width>
- <height>240</height>
- <visible>true</visible>
- <uuid/>
- <bgcolor mode="background">
-  <r>240</r>
-  <g>240</g>
-  <b>240</b>
- </bgcolor>
-</bsbPanel>
-<bsbPresets>
-</bsbPresets>
