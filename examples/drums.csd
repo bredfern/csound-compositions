@@ -45,9 +45,7 @@ endin
 
 </CsInstruments>
 <CsScore>
-t 0 60 ; Tempo set to 130 BPM
-
-r 10
+r 100
 ; ===================================================================
 ; DRUM PATTERN (4 Bars Loop)
 ; p4 values: 1=Kick, 2=Snare, 3=Hi-Hat
@@ -59,27 +57,17 @@ i "Drums" 0.5  0.1 3
 i "Drums" 1.0  0.2 2
 i "Drums" 1.0  0.5 3
 i "Drums" 1.5  0.1 3
-i "Drums" 2.0  0.2 1
-i "Drums" 2.5  0.1 3
-i "Drums" 3.0  0.2 2
-i "Drums" 3.5  0.1 3
-i "Drums" 3.8  0.1 2 
-i "Drums" 4.0  0.2 1
-i "Drums" 4.0  0.1 3
-i "Drums" 4.5  0.1 3
-i "Drums" 5.0  0.2 2
-i "Drums" 5.0  0.1 3
-i "Drums" 5.5  0.1 3
-i "Drums" 6.0  0.2 1
-i "Drums" 6.5  0.1 3
-i "Drums" 7.0  0.2 2
-i "Drums" 7.3  0.1 3
-i "Drums" 8.0  0.2 2
-s
+i "Drums" 1.6  0.1 3
+i "Drums" 1.7  0.1 3
+i "Drums" 1.8  0.1 3
 e
 
 </CsScore>
 </CsoundSynthesizer>
+
+
+
+
 
 
 <bsbPanel>

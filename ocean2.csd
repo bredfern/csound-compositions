@@ -10,7 +10,7 @@ nchnls = 2
 0dbfs = 1.0
 
 ; Seed random numbers for unpredictable bird calls
-seed 0
+seed 2
 
 ; -------------------------------------------------------------
 ; INSTRUMENT 1: Ocean Background + Wave Crashes
@@ -89,6 +89,8 @@ e
 </CsScore>
 
 </CsoundSynthesizer>
+
+
 <bsbPanel>
  <label>Widgets</label>
  <objectName/>

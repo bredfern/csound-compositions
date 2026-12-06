@@ -92,6 +92,8 @@ i "ReverbEffect" 0 480
 
 
 
+
+
 <bsbPanel>
  <label>Widgets</label>
  <objectName/>
