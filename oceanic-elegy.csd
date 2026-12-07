@@ -158,6 +158,47 @@ instr 4 ; Whale Call Synthesis
   outs aL * (0.5 + kpan), aR * (0.5 - kpan)
   gaSend = gaSend + (aR + aL * 0.5)
 endin
+
+instr 5 ; Rain Simulator with Wind Gusts
+    idur = p3
+    iamp = p4
+    
+    ; Global amplitude envelope to prevent clicking
+    kenv linseg 0, 0.5, iamp, idur-1.0, iamp, 0.5, 0
+
+    ; WIND GUST MODULATION
+    ; randi generates smooth, interpolated random values. 
+    ; Here it sweeps ±500 Hz around the base cutoff at a very slow rate (~0.15 Hz / ~6.6s cycle).
+    kwind_mod randi 500, 0.15, 0.5
+    
+    ; Base cutoff frequencies for the background wash
+    kbase_wash_L = 1000
+    kbase_wash_R = 1200
+    
+    kcutoff_L = kbase_wash_L + kwind_mod
+    kcutoff_R = kbase_wash_R + kwind_mod
+
+    ; LAYER 1: Background Wash (Dense Rain)
+    apink pinkish kenv * 0.4
+    
+    ; Low-pass filters modulated by wind gusts
+    arain_wash_L butterlp apink, kcutoff_L
+    arain_wash_R butterlp apink, kcutoff_R
+
+    ; LAYER 2: Foreground Drops (Splashes/Impacts)
+    kdensity = 350 
+    adust dust kenv * 0.6, kdensity
+    
+    ; Band-pass filters for droplets, subtly influenced by the wind swell
+    adrops_L butterbp adust, 2500 + (kwind_mod * 0.4), 800
+    adrops_R butterbp adust, 3200 + (kwind_mod * 0.4), 1000
+
+    ; Mix layers and output with stereo spread
+    aoutL = arain_wash_L + adrops_L
+    aoutR = arain_wash_R + adrops_R
+
+    outs aoutL, aoutR
+endin
 </CsInstruments>
 <CsScore>
 r100
@@ -183,23 +224,29 @@ i 1 40 2  0.25 282
 i 1 42 2  0.25 282
 i 1 44 10  0.25 282
 
-i 2 0 44
+i 2 20 44
 
-i 3 0 44
+i 3 30 44
 
-i 4   0.0   6.0   0.26   400   200   ; Deep, long descending moan
-i 4   7.5   4.5   0.25   350   150   ; Lower secondary moan
-i 4   13.0  3.0   0.24   600   450   ; Higher pitched cry
 i 4   20.0   6.0   0.26   400   200   ; Deep, long descending moan
 i 4   27.5   4.5   0.25   350   150   ; Lower secondary moan
 i 4   33.0  3.0   0.24   600   450   ; Higher pitched cry
-i 4   36.0  3.0   0.24   600   250   ; Higher pitched cry
+i 4   40.0   6.0   0.26   400   200   ; Deep, long descending moan
+i 4   47.5   4.5   0.25   350   150   ; Lower secondary moan
+i 4   43.0  3.0   0.24   600   450   ; Higher pitched cry
+i 4   46.0  3.0   0.24   600   250   ; Higher pitched cry
+
+i 5 0 30 1
 
 s
 e
 </CsScore>
 
 </CsoundSynthesizer>
+
+
+
+
 
 
 

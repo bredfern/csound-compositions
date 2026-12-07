@@ -24,7 +24,7 @@ seed 30
 instr 1
     ; Formant pitch contour (rapid pitch jumps mimicking a laugh)
     kLfo lfo 6, 8, 0
-    kPitch = p4 + (kLfo * 120) + randi:k(30, 10)
+    kPitch = p4 + (kLfo * rnd(120000)) + randi:k(30, 10)
     
     ; FM Synthesis for raspiness
     aMod poscil kPitch * 2.5, kPitch * 1.5
@@ -102,13 +102,14 @@ f 1 0 16384 10 1
 ; --- SCORE EVENTS ---
 
 ; i1: Cauldron bubbles continuously in the background
-;i 1 0 25
+i 1 1.5  2.5 450 0.2 0.8
+i 1 5.0  5.0 450 0.2 0.8
 
 ; i2: Witch Cackles (p4=base freq, p5=start pan, p6=end pan)
-i 1 1.5  2.5 450 0.2 0.8
-i 1 5.0  3.0 520 0.8 0.1
-i 1 10.0 2.0 400 0.3 0.7
-i 1 16.0 4.0 600 0.5 0.5
+i 2 1.5  2.5 450 0.2 0.8
+i 2 5.0  3.0 520 0.8 0.1
+i 2 10.0 2.0 400 0.3 0.7
+i 2 16.0 4.0 600 0.5 0.5
 
 ; i3: Howling Ghosts (p4=start freq, p5=end freq, p6=pan)
 i 2 0.0  8.0 300 600 0.2
@@ -123,6 +124,10 @@ i 3 15.0 8.0 48
 e
 </CsScore>
 </CsSynthesizer>
+
+
+
+
 
 
 

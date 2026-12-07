@@ -51,6 +51,8 @@ i 1  0 480  2460
 i 2 0 480
 </CsScore>
 </CsoundSynthesizer>
+
+
 <bsbPanel>
  <label>Widgets</label>
  <objectName/>
