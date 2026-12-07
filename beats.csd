@@ -23,7 +23,7 @@ giSaw ftgen 3, 0, 16384, 7, -1, 8192, 1, 8192, -1
 ; INSTRUMENT 1: Heavy Distorted Bass Line
 ; -------------------------------------------------------------------
 instr 1
-  icps = cpsmidinn(p4)
+  icps = cpsmidinn(p4) + rnd(10)
   iamp = p5
   
   ; Amp envelope
@@ -35,7 +35,7 @@ instr 1
   aMix = (a1 + a2) * kenv
   
   ; Resonant low-pass filter (Fixed: moogladder)
-  aFilt moogladder aMix, icps * 4, 0.4
+  aFilt moogladder aMix, icps * rnd(9), 0.4
   
   ; Waveshaping distortion (Fixed: distort1)
   aDist distort1 aFilt, 2.0, 0.5, 0, 0
@@ -47,7 +47,7 @@ endin
 ; INSTRUMENT 3: Ambient Pad / Vox Backing
 ; -------------------------------------------------------------------
 instr 3
-  icps = cpsmidinn(p4)
+  icps = cpsmidinn(p4) + rnd(200)
   
   ; Slow swell envelope
   kenv madsr 0.4, 0.3, 0.2, 0.5
@@ -57,7 +57,7 @@ instr 3
   a2 oscili 0.10, icps * 1.005, giSaw
   
   aPad = (a1 + a2) * kenv
-  aFiltered butterlp aPad, 1200
+  aFiltered butterlp aPad,600
   
   outs aFiltered, aFiltered
 endin
@@ -95,7 +95,8 @@ endin
 </CsInstruments>
 <CsScore>
 
-r 10
+r 100
+t 0 80
 ; ===================================================================
 ; DRUM PATTERN (4 Bars Loop)
 ; p4 values: 1=Kick, 2=Snare, 3=Hi-Hat
@@ -103,7 +104,8 @@ r 10
 ; Bar 1
 i 4 0.0  0.2 1
 i 4 0.0  0.1 1 
-i 4 0.5  0.1 3
+i 4 0.5  0.1 3seed = 93
+
 i 4 1.0  0.2 2
 i 4 1.0  0.1 3
 i 4 1.5  0.1 3
@@ -120,17 +122,17 @@ i 4 5.0  0.2 3
 ; BASS LINE (Distorted Driving Synth)
 ; p4 = MIDI Pitch, p5 = Velocity/Amp
 ; ===================================================================
-i 1 0.0 0.4 36 0.3
-i 1 0.5 0.4 36 0.3
-i 1 1.0 0.4 36 0.3
-i 1 1.5 0.4 36 0.3
-i 1 2.0 0.4 36 0.3
-i 1 2.5 0.4 36 0.3
-i 1 3.0 0.4 36 0.3
-i 1 3.5 0.4 36 0.3
-i 1 4.0 0.4 36 0.3
-i 1 4.5 0.4 36 0.3
-i 1 5.0 0.4 36 0.3
+i 1 0.0 0.4 22 0.3
+i 1 0.5 0.4 26 0.3
+i 1 1.0 0.4 26 0.3
+i 1 1.5 0.4 26 0.3
+i 1 2.0 0.4 26 0.3
+i 1 2.5 0.4 26 0.3
+i 1 3.0 0.4 24 0.3
+i 1 3.5 0.4 22 0.3
+i 1 4.0 0.4 26 0.3
+i 1 4.5 0.4 28 0.3
+i 1 5.0 0.4 24 0.3
 ; ===================================================================
 ; PAD / VOX
 ; ===================================================================
@@ -144,6 +146,16 @@ e
 
 </CsScore>
 </CsoundSynthesizer>
+
+
+
+
+
+
+
+
+
+
 
 
 
