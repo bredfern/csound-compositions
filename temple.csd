@@ -15,8 +15,8 @@ nchnls = 2
 
 instr 1
 
-kamp = 0.4
-kfreq = 440 
+kamp = 0.1
+kfreq = rnd(440) 
 kc1 = p5
 kc2 = p6
 kvdepth = 0.005
@@ -28,8 +28,8 @@ endin
 
 instr 2
 
-kamp = 0.4 
-kfreq = 240
+kamp = 0.1 
+kfreq = rnd(240)
 kc1 = p5
 kc2 = p6
 kvdepth = 0.005
@@ -41,6 +41,9 @@ endin
 
 </CsInstruments>
 <CsScore>
+r 100
+
+t 0  60
 ; sine wave.
 f 1 0 32768 10 1
 
@@ -54,3 +57,20 @@ i 2 + 12 .3 .5 1 12
 e
 </CsScore>
 </CsoundSynthesizer>
+<bsbPanel>
+ <label>Widgets</label>
+ <objectName/>
+ <x>100</x>
+ <y>100</y>
+ <width>320</width>
+ <height>240</height>
+ <visible>true</visible>
+ <uuid/>
+ <bgcolor mode="background">
+  <r>240</r>
+  <g>240</g>
+  <b>240</b>
+ </bgcolor>
+</bsbPanel>
+<bsbPresets>
+</bsbPresets>

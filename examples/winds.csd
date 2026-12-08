@@ -8,7 +8,7 @@ ksmps = 32
 nchnls = 2
 0dbfs = 1.0
 
-instr 1 ; Rain Simulator with Wind Gusts
+instr 1 ; Rain Simulator with Wind Gusts and Panning Droplets
     idur = p3
     iamp = p4
     
@@ -16,11 +16,8 @@ instr 1 ; Rain Simulator with Wind Gusts
     kenv linseg 0, 0.5, iamp, idur-1.0, iamp, 0.5, 0
 
     ; WIND GUST MODULATION
-    ; randi generates smooth, interpolated random values. 
-    ; Here it sweeps ±500 Hz around the base cutoff at a very slow rate (~0.15 Hz / ~6.6s cycle).
     kwind_mod randi 500, 0.15, 0.5
     
-    ; Base cutoff frequencies for the background wash
     kbase_wash_L = 1000
     kbase_wash_R = 1200
     
@@ -28,9 +25,8 @@ instr 1 ; Rain Simulator with Wind Gusts
     kcutoff_R = kbase_wash_R + kwind_mod
 
     ; LAYER 1: Background Wash (Dense Rain)
-    apink pinkish kenv * 0.4
+    apink pinkish kenv * 0.35
     
-    ; Low-pass filters modulated by wind gusts
     arain_wash_L butterlp apink, kcutoff_L
     arain_wash_R butterlp apink, kcutoff_R
 
@@ -38,29 +34,31 @@ instr 1 ; Rain Simulator with Wind Gusts
     kdensity = 350 
     adust dust kenv * 0.6, kdensity
     
-    ; Band-pass filters for droplets, subtly influenced by the wind swell
-    adrops_L butterbp adust, 2500 + (kwind_mod * 0.4), 800
-    adrops_R butterbp adust, 3200 + (kwind_mod * 0.4), 1000
+    ; Band-pass filter for the droplet character
+    adrop_filtered butterbp adust, 2800 + (kwind_mod * 0.4), 900
 
-    ; Mix layers and output with stereo spread
-    aoutL = arain_wash_L + adrops_L
-    aoutR = arain_wash_R + adrops_R
+    ; STEREO PANNING LFO FOR DROPLETS
+    ; randi generates a deviation of ±0.5 at 0.25 Hz (a 4-second cycle).
+    ; Adding 0.5 centers the range from 0.0 (full left) to 1.0 (full right).
+    kpan_mod randi 0.5, 0.25, 0.5
+    kpan = kpan_mod + 0.5
+
+    ; pan2 splits a mono signal into stereo channels based on kpan (0 = Left, 1 = Right)
+    adropL, adropR pan2 adrop_filtered, kpan
+
+    ; Mix layers and output
+    aoutL = arain_wash_L + adropL
+    aoutR = arain_wash_R + adropR
 
     outs aoutL, aoutR
 endin
 </CsInstruments>
 <CsScore>
 ; p1=instr, p2=start, p3=duration, p4=amplitude
-i 1 0 30 2
+i 1 0 30 0.8
 </CsScore>
 
 </CsoundSynthesizer>
-
-
-
-
-
-
 
 
 

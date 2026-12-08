@@ -37,8 +37,8 @@ endin
 instr DemonStrings ; wgbow instrument
 kamp     =        0.2
 kfreq    =        p4 * rnd(1000)
-ipres1   =        p5
-ipres2   =        p6 
+ipres1   =        p5 * rnd(0.9)
+ipres2   =        p6 * rnd(0.9)
 ; kpres (bow pressure) defined using a random spline
 kpres    rspline  p5,p6,0.5,2
 krat     =        0.5 + rnd(0.4)
@@ -54,13 +54,13 @@ kpres    vdel_k   kpres,kdel,0.2,2
 aSigR    wgbow    kamp,kfreq,kpres,krat,kvibf,kvibamp,gisine,iminfreq
          outs     aSigL,aSigR
 ; send some audio to the reverb
-gaSendL  =        gaRvbSend + aSigL/3
-gaSendR  =        gaRvbSend + aSigR/3
+gaSendL  =        gaRvbSend + aSigL/2
+gaSendR  =        gaRvbSend + aSigR/2
  endin
 
 instr ReverbEffect ; reverb - always on
 kroomsize    init      0.9            ; room size (range 0 to 1)
-kHFDamp      init      0.1         ; high freq. daseed    12mping (range 0 to 1)
+kHFDamp      init      0.4         ; high freq. daseed    12mping (range 0 to 1)
 ; create reverberated version of input signal (note stereo input and output)
 aRvbL,aRvbR  freeverb  gaRvbSend, gaRvbSend,kroomsize,kHFDamp
              outs      aRvbL, aRvbR ; send audio to outputs
@@ -69,7 +69,7 @@ endin
 
 </CsInstruments>
 <CsScore>
-t 0 60
+t 0 10
 //changing the ratio at constant index=3
 //let some nonsense happen
 i "DemonStrings"  0 480 7 0.01 0.1
@@ -87,6 +87,12 @@ i "Ghosts" 410 70
 i "ReverbEffect" 0 480
 </CsScore>
 </CsoundSynthesizer>
+
+
+
+
+
+
 
 
 
