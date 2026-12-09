@@ -137,7 +137,7 @@ instr 4 ; Whale Call Synthesis
     kVib oscil kVibDepth, kVibRate
     
     ; 4. Core Oscillators
-    ; Main body of the sound (Sine wave)
+    ; Main body of the sound (Sine wave)i 1 0 30 2
     aSig oscil aEnv, kPitch + kVib
     
     ; Add a subtle harmonic to give the moan some texture
@@ -203,16 +203,17 @@ endin
 <CsScore>
 r100
 ; Set global tempo to 160 BPM
-t 0 100
+t 0 153
 
 ; Keep global reverb active through the final decay tail
-i 99 0 40
+i 99 0 25
 
 ; p1: instr | p2: start (beats) | p3: duration (beats) | p4: amplitude | p5: frequency (Hz)
 
 ; Measure 1: Alternating trill
-i 1 0  2 0.24 283 ; G5
-i 1 2  4 0.22 223 ; G5
+i 1 0 2 0.24 283
+
+i 1 2  4 0.22 223
 i 1 8  1 0.25 233
 i 1 9  2 0.28 283
 i 1 11 4 0.26 233
@@ -224,25 +225,37 @@ i 1 40 2  0.25 282
 i 1 42 2  0.25 282
 i 1 44 10  0.25 282
 
-i 2 20 44
+i 2 20 14
 
-i 3 30 44
+i 3 30 14
 
+i 4   10.0   6.0   0.26   400   200   ; Deep, long descending moan
+i 4   17.5   4.5   0.25   350   150   ; Lower secondary moan
+i 4   23.0  3.0   0.24   600   450   ; Higher pitched cry
 i 4   20.0   6.0   0.26   400   200   ; Deep, long descending moan
 i 4   27.5   4.5   0.25   350   150   ; Lower secondary moan
-i 4   33.0  3.0   0.24   600   450   ; Higher pitched cry
-i 4   40.0   6.0   0.26   400   200   ; Deep, long descending moan
-i 4   47.5   4.5   0.25   350   150   ; Lower secondary moan
-i 4   43.0  3.0   0.24   600   450   ; Higher pitched cry
-i 4   46.0  3.0   0.24   600   250   ; Higher pitched cry
+i 4   23.0  3.0   0.24   600   450   ; Higher pitched cry
+i 4   24.0  1.0   0.24   600   250   ; Higher pitched cry
 
-i 5 0 30 1
+i 5 0 30 2
 
 s
 e
 </CsScore>
 
 </CsoundSynthesizer>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

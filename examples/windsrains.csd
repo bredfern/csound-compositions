@@ -61,6 +61,12 @@ i 1 0 30 2
 
 
 
+
+
+
+
+
+
 <bsbPanel>
  <label>Widgets</label>
  <objectName/>

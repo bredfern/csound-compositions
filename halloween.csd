@@ -13,25 +13,17 @@ nchnls = 2
 ; Seed random generator
 seed 30
 
-;;====================================================================
-;; INSTRUMENT 1: Bubbling Cauldron (Filtered Noise & Pitched Drops)
-;;====================================================================
-
-
-;;====================================================================
-;; INSTRUMENT 2: Cackling Witch (FM Vocal Tract Formant Sweep)
-;;====================================================================
 instr 1
     ; Formant pitch contour (rapid pitch jumps mimicking a laugh)
     kLfo lfo 6, 8, 0
-    kPitch = p4 + (kLfo * rnd(120000)) + randi:k(30, 10)
+    kPitch = p4 + (kLfo * rnd(10)) + randi:k(30, 10)
     
     ; FM Synthesis for raspiness
     aMod poscil kPitch * 2.5, kPitch * 1.5
     aCar poscil 0.3, kPitch + aMod
     
     ; Formant filtering for vocal "e-e-e-h-a-a" quality
-    kFiltCut = 1200 + (kLfo * 800)
+    kFiltCut = rnd(1200) + kLfo
     aVocal reson aCar, kFiltCut, 150, 1
     aVocal balance aVocal, aCar
     
@@ -44,9 +36,6 @@ instr 1
     outs aL, aR
 endin
 
-;;====================================================================
-;; INSTRUMENT 3: Howling Ghosts (Glissando Sine with Chorus/Reverb)
-;;====================================================================
 instr 2
     ; Pitch glissando sweeping up and down
     kPitch line p4, p3, p5
@@ -67,14 +56,11 @@ instr 2
     outs aL, aR
 endin
 
-;;====================================================================
-;; INSTRUMENT 4: Moaning Monsters & Shaking Chains
-;;====================================================================
 instr 3
     ; --- MONSTER MOAN ---
-    kLowPitch line p4, p3, p4 * 0.7
+    kLowPitch line p4, p3, p4
     aSaw vco2 0.25, kLowPitch, 0 ; Sawtooth for growl
-    aLowPass butterlp aSaw, 350 + poscil(100, 0.5)
+    aLowPass butterlp aSaw, poscil(100, 0.5)
     
     ; --- SHAKING CHAINS ---
     ; High metallic frequencies using ring modulation & noise bursts
@@ -95,6 +81,7 @@ endin
 
 </CsInstruments>
 <CsScore>
+t 0 20
 
 ; f1: Standard Sine Wave
 f 1 0 16384 10 1
@@ -113,6 +100,7 @@ i 2 16.0 4.0 600 0.5 0.5
 
 ; i3: Howling Ghosts (p4=start freq, p5=end freq, p6=pan)
 i 2 0.0  8.0 300 600 0.2
+i 2 8.0  8.0 300 600 0.2
 i 2 4.0 10.0 700 250 0.8
 i 2 12.0 9.0 200 850 0.5
 
@@ -124,6 +112,12 @@ i 3 15.0 8.0 48
 e
 </CsScore>
 </CsSynthesizer>
+
+
+
+
+
+
 
 
 

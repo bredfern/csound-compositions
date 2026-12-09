@@ -26,7 +26,7 @@ instr Ghosts
  //apply to standard model
  aModulator poscil kD, kM
  aCarrier poscil ampdb(port:k(kI*5-42,.1)), kC + aModulator
- aOut linen aCarrier, .1, p3, p3/10
+ aOut linen aCarrier, .1, p3 + rnd(100), p3/10
  out aOut, aOut
  iRvbSendAmt  =         1               ; reverb send amount (0 - 1)
 ;add some of the audio from this instrument to the global reverb send variable
@@ -36,15 +36,15 @@ endin
 
 instr DemonStrings ; wgbow instrument
 kamp     =        0.2
-kfreq    =        p4
-ipres1   =        p5
-ipres2   =        p6 
+kfreq    =        p4 * rnd(1000)
+ipres1   =        p5 * rnd(0.9)
+ipres2   =        p6 * rnd(0.9)
 ; kpres (bow pressure) defined using a random spline
 kpres    rspline  p5,p6,0.5,2
-krat     =        0.5
-kvibf    =        0.5
+krat     =        0.5 + rnd(0.4)
+kvibf    =        0.5 + rnd(0.4)
 kvibamp  =        0.5
-iminfreq =        10
+iminfreq =        100
 ; call the wgbow opcode
 aSigL    wgbow    kamp,kfreq,kpres,krat,kvibf,kvibamp,gisine,iminfreq
 ; modulating delay time
@@ -54,13 +54,13 @@ kpres    vdel_k   kpres,kdel,0.2,2
 aSigR    wgbow    kamp,kfreq,kpres,krat,kvibf,kvibamp,gisine,iminfreq
          outs     aSigL,aSigR
 ; send some audio to the reverb
-gaSendL  =        gaRvbSend + aSigL/3
-gaSendR  =        gaRvbSend + aSigR/3
+gaSendL  =        gaRvbSend + aSigL/2
+gaSendR  =        gaRvbSend + aSigR/2
  endin
 
 instr ReverbEffect ; reverb - always on
 kroomsize    init      0.9            ; room size (range 0 to 1)
-kHFDamp      init      0.1         ; high freq. damping (range 0 to 1)
+kHFDamp      init      0.4         ; high freq. daseed    12mping (range 0 to 1)
 ; create reverberated version of input signal (note stereo input and output)
 aRvbL,aRvbR  freeverb  gaRvbSend, gaRvbSend,kroomsize,kHFDamp
              outs      aRvbL, aRvbR ; send audio to outputs
@@ -69,12 +69,13 @@ endin
 
 </CsInstruments>
 <CsScore>
+t 0 10
 //changing the ratio at constant index=3
 //let some nonsense happen
 i "DemonStrings"  0 480 7 0.01 0.1
 i "DemonStrings"  0 480 8 0.03 0.1
-i "DemonStrings"  0 280 2 0.03 0.09
-i "DemonStrings"  0 280 5 0.08 0.9
+i "DemonStrings"  0 480 2 0.03 0.09
+i "DemonStrings"  0 380 5 0.08 0.9
 i "DemonStrings"  0 480 7 0.9 0.9
 i "DemonStrings"  0 480 2 0.04 0.1
 i "DemonStrings"  0 480 3 0.05 0.11
@@ -86,6 +87,14 @@ i "Ghosts" 410 70
 i "ReverbEffect" 0 480
 </CsScore>
 </CsoundSynthesizer>
+
+
+
+
+
+
+
+
 
 
 
