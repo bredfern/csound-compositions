@@ -172,6 +172,8 @@ e
 ;example by Iain McCurdy
 
 
+
+
 <bsbPanel>
  <label>Widgets</label>
  <objectName/>

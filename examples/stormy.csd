@@ -39,7 +39,7 @@ instr 1
 
   amix = aocean + acrash
   kpan lfo 0.2, 0.07, 0
-  outs amix * (0.5 + kpan), amix * (0.5 - kpan)
+  out amix * (0.5 + kpan), amix * (0.5 - kpan)
 endin
 
 ; -------------------------------------------------------------
@@ -84,7 +84,7 @@ instr 2
   gaRevL = gaRevL + (abird * ipan * kWetSend)
   gaRevR = gaRevR + (abird * (1 - ipan) * kWetSend)
 
-  outs aDryL, aDryR
+  out aDryL, aDryR
 endin
 
 ; -------------------------------------------------------------
@@ -109,4 +109,22 @@ i 2 0 60
 i 99 0 65
 e
 </CsScore>
+
 </CsoundSynthesizer>
+<bsbPanel>
+ <label>Widgets</label>
+ <objectName/>
+ <x>100</x>
+ <y>100</y>
+ <width>320</width>
+ <height>240</height>
+ <visible>true</visible>
+ <uuid/>
+ <bgcolor mode="background">
+  <r>240</r>
+  <g>240</g>
+  <b>240</b>
+ </bgcolor>
+</bsbPanel>
+<bsbPresets>
+</bsbPresets>

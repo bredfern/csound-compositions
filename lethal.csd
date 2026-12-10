@@ -16,11 +16,11 @@ nchnls = 2
 
 massign 1, -1; prevent triggering of instrument with MIDI
 
-instr 200
+instr Lethal
     kMode = 0
-    kTempo = 8
+    kTempo = 3
     kNote, kTrigger midiarp kTempo
-    kFilterFreq lfo 2000, .05, 1
+    kFilterFreq lfo 200, 0.05, 1
 
     ;if kTrigger is 1 trigger instrument 300 to play
     if kTrigger==1 then         
@@ -33,17 +33,23 @@ instr 300
 
     kEnv expon p4, p3, .001
     aOut vco2 kEnv, cpsmidinn(p5)               ;convert note number to cps
-    aFilter moogladder aOut, p6, .2
-    outs aFilter, aFilter
+    aFilter moogladder aOut, p6 + rnd(1000), 0.2
+    out aFilter, aFilter
     
 endin
 
 </CsInstruments>
 <CsScore>
-i200 0 60
+i "Lethal" 0 130
 </CsScore>
 
 </CsoundSynthesizer>
+
+
+
+
+
+
 <bsbPanel>
  <label>Widgets</label>
  <objectName/>

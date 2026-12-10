@@ -20,7 +20,7 @@ gaRevR init 0
 
 instr 1 ; Conch Shell Waveguide Physical Model
     iAmp = p4
-    iFreq = p5
+    iFreq = p5 + rnd(0.9)
     
     ; Amplitude envelope for crisp articulation and clean release tails
     kEnv = madsr(0.02, 0.1, 0.85, 0.2)
@@ -198,12 +198,15 @@ instr 5 ; Rain Simulator with Wind Gusts
     aoutR = arain_wash_R + adrops_R
 
     outs aoutL, aoutR
+     ; 3. Reverb Send (Further = More diffuse reflections)  
 endin
+
+
 </CsInstruments>
 <CsScore>
 r100
 ; Set global tempo to 160 BPM
-t 0 153
+t 0 60
 
 ; Keep global reverb active through the final decay tail
 i 99 0 25
@@ -211,7 +214,15 @@ i 99 0 25
 ; p1: instr | p2: start (beats) | p3: duration (beats) | p4: amplitude | p5: frequency (Hz)
 
 ; Measure 1: Alternating trill
-i 1 0 2 0.24 283
+i 1 0 2 0.34 183
+i 1 2 1 0.34 173
+i 1 4 2 0.34 163
+i 1 6 1 0.34 133
+
+i 2 0 40
+
+i 3 0 40
+
 
 i 1 2  4 0.22 223
 i 1 8  1 0.25 233
@@ -229,21 +240,32 @@ i 2 20 14
 
 i 3 30 14
 
-i 4   10.0   6.0   0.26   400   200   ; Deep, long descending moan
-i 4   17.5   4.5   0.25   350   150   ; Lower secondary moan
-i 4   23.0  3.0   0.24   600   450   ; Higher pitched cry
-i 4   20.0   6.0   0.26   400   200   ; Deep, long descending moan
-i 4   27.5   4.5   0.25   350   150   ; Lower secondary moan
-i 4   23.0  3.0   0.24   600   450   ; Higher pitched cry
-i 4   24.0  1.0   0.24   600   250   ; Higher pitched cry
+i 4   10.0   6.0   0.36   400   200   ; Deep, long descending moan
+i 4   17.5   4.5   0.35   350   150   ; Lower secondary moan
+i 4   23.0  3.0   0.34   600   450   ; Higher pitched cry
+i 4   20.0   6.0   0.36   400   200   ; Deep, long descending moan
+i 4   27.5   4.5   0.35   350   150   ; Lower secondary moan
+i 4   23.0  3.0   0.34   600   450   ; Higher pitched cry
+i 4   24.0  1.0   0.34   600   250   ; Higher pitched cry
 
-i 5 0 30 2
+i 5 0 40
+i 5 0 30 0.4
 
 s
 e
 </CsScore>
 
 </CsoundSynthesizer>
+
+
+
+
+
+
+
+
+
+
 
 
 

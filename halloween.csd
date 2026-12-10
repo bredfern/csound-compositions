@@ -8,22 +8,22 @@
 sr = 44100
 ksmps = 32
 nchnls = 2
-0dbfs = 1.0
+0dbfs = 0.25
 
 ; Seed random generator
-seed 30
+seed 365
 
 instr 1
     ; Formant pitch contour (rapid pitch jumps mimicking a laugh)
     kLfo lfo 6, 8, 0
-    kPitch = p4 + (kLfo * rnd(10)) + randi:k(30, 10)
+    kPitch = p4 + kLfo + randi:k(30, 10)
     
     ; FM Synthesis for raspiness
     aMod poscil kPitch * 2.5, kPitch * 1.5
     aCar poscil 0.3, kPitch + aMod
     
     ; Formant filtering for vocal "e-e-e-h-a-a" quality
-    kFiltCut = rnd(1200) + kLfo
+    kFiltCut = rnd(1000) + kLfo
     aVocal reson aCar, kFiltCut, 150, 1
     aVocal balance aVocal, aCar
     
@@ -42,10 +42,10 @@ instr 2
     kWobble poscil 15, 3
     
     ; Primary wind/ghost tone
-    aGhost poscil 0.2, kPitch + kWobble
+    aGhost poscil 0.2, kPitch * rnd(0.9) + kWobble * rnd(0.9)
     
     ; Add noise layer for windy breath
-    aWind noise 0.05, 0
+    aWind noise 0.05, 0.01
     aWindFilt reson aWind, kPitch, 80, 1
     
     aMix = (aGhost + aWindFilt) * line(0, 0.5, 0.3)
@@ -79,6 +79,7 @@ instr 3
     outs aEnv, aEnv
 endin
 
+
 </CsInstruments>
 <CsScore>
 t 0 20
@@ -89,8 +90,8 @@ f 1 0 16384 10 1
 ; --- SCORE EVENTS ---
 
 ; i1: Cauldron bubbles continuously in the background
-i 1 1.5  2.5 450 0.2 0.8
-i 1 5.0  5.0 450 0.2 0.8
+i 1 1.5  2.5 850 0.2 0.8
+i 1 5.0  5.0 750 0.2 0.8
 
 ; i2: Witch Cackles (p4=base freq, p5=start pan, p6=end pan)
 i 2 1.5  2.5 450 0.2 0.8
@@ -99,19 +100,34 @@ i 2 10.0 2.0 400 0.3 0.7
 i 2 16.0 4.0 600 0.5 0.5
 
 ; i3: Howling Ghosts (p4=start freq, p5=end freq, p6=pan)
-i 2 0.0  8.0 300 600 0.2
-i 2 8.0  8.0 300 600 0.2
-i 2 4.0 10.0 700 250 0.8
-i 2 12.0 9.0 200 850 0.5
+i 2 0.0  8.0 200 120 0.2
+i 2 8.0  8.0 200 160 0.2
+i 2 4.0 10.0 200 110 0.8
+i 2 12.0 9.0 200 129 0.5
 
 ; i4: Moaning Monsters & Chains (p4=monster base freq)
-i 3 2.0  6.0 65
-i 3 9.0  7.0 55
-i 3 15.0 8.0 48
+i 3 2.0  6.0 265
+i 3 9.0  7.0 255
+i 3 15.0 8.0 248
+
 
 e
 </CsScore>
 </CsSynthesizer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
