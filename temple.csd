@@ -16,9 +16,9 @@ nchnls = 2
 instr 1
 
 kamp = 0.1
-kfreq = rnd(440) 
-kc1 = p5
-kc2 = p6
+kfreq = 100 + rnd(600) 
+kc1 = p5 + rnd(0.9)
+kc2 = p6 + rnd(0.9)
 kvdepth = 0.005
 kvrate = 6
 
@@ -29,9 +29,9 @@ endin
 instr 2
 
 kamp = 0.1 
-kfreq = rnd(240)
-kc1 = p5
-kc2 = p6
+kfreq = 140 + rnd(500)
+kc1 = p5 + rnd(0.9)
+kc2 = p6 + rnd(0.9)
 kvdepth = 0.005
 kvrate = 1
 
