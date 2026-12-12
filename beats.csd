@@ -22,8 +22,8 @@ giSaw ftgen 3, 0, 16384, 7, -1, 8192, 1, 8192, -1
 ; -------------------------------------------------------------------
 ; INSTRUMENT 1: Heavy Distorted Bass Line
 ; -------------------------------------------------------------------
-instr Bass
-  icps = cpsmidinn(p4) + rnd(60)
+instr 1
+  icps = cpsmidinn(p4) + rnd(100)
   iamp = p5
   
   ; Amp envelope
@@ -40,32 +40,13 @@ instr Bass
   ; Waveshaping distortion (Fixed: distort1)
   aDist distort1 aFilt, 2.0, 0.5, 0, 0
   
-  out aDist * 0.4, aDist * 0.4
+  out aDist, aDist
 endin
 
 ; -------------------------------------------------------------------
-; INSTRUMENT 3: Ambient Pad / Vox Backing
+; INSTRUMENT 2: Synthesized Drums (Kick, Snare, Hi-Hat)
 ; -------------------------------------------------------------------
-instr 3
-  icps = cpsmidinn(p4) + rnd(200)
-  
-  ; Slow swell envelope
-  kenv madsr 0.4, 0.3, 0.2, 0.5
-  
-  ; Detuned sine/saw mix for soft vocal/pad texture
-  a1 oscili 0.15, icps, giSine
-  a2 oscili 0.10, icps * 1.005, giSaw
-  
-  aPad = (a1 + a2) * kenv
-  aFiltered butterlp aPad, 600
-  
-  out aFiltered, aFiltered
-endin
-
-; -------------------------------------------------------------------
-; INSTRUMENT 4: Synthesized Drums (Kick, Snare, Hi-Hat)
-; -------------------------------------------------------------------
-instr Drums
+instr 2
   itype = p4 ; 1 = Kick, 2 = Snare, 3 = Hi-Hat
   
   if itype == 1 then
@@ -73,91 +54,101 @@ instr Drums
     kEnv expon 1.0, 0.2, 0.001
     kPitch line 150, 0.15, 45
     aKick oscili kEnv * 0.8, kPitch, giSine
-    out aKick * 2, aKick * 2
+    out aKick, aKick
 
   elseif itype == 2 then
     ; Snare (Fixed: expon)
     kEnv expon 1.0, 0.18, 0.001
-    aNoise rand kEnv * 0.5
+    aNoise rand kEnv * 0.75
     aBody oscili kEnv * 0.4, 180, giSine
     aSnare = aNoise + aBody
-    out aSnare * 2, aSnare * 2
+    out aSnare, aSnare
 
   elseif itype == 3 then
     ; Hi-Hat (Fixed: expon)
     kEnv expon 1.0, 0.05, 0.001
     aHat rand kEnv * rnd(0.9)
     aHatFilter butterhp aHat, 7000
-    out aHatFilter*rnd(20), aHatFilter*rnd(20)
+    out aHatFilter, aHatFilter
   endif
+endin
+
+; -------------------------------------------------------------------
+; INSTRUMENT 3: Ambient Pad
+; -------------------------------------------------------------------
+instr 3
+  icps = cpsmidinn(p4) + rnd(300)
+  
+  ; Slow swell envelope
+  kenv madsr 0.4, 0.3, 0.2, 0.5
+  
+  ; Detuned sine/saw mix for soft vocal/pad texture
+  a1 oscili 0.15, icps, giSine
+  a2 oscili 0.10, icps * rnd(9), giSaw
+  
+  aPad = (a1 + a2) * kenv
+  aFiltered butterlp aPad, 600
+  
+  out aFiltered, aFiltered
 endin
 
 </CsInstruments>
 <CsScore>
 
 r 100
-t 0 120
+t 0 80
 ; ===================================================================
 ; DRUM PATTERN (4 Bars Loop)
 ; p4 values: 1=Kick, 2=Snare, 3=Hi-Hat
 ; ===================================================================
 
-i "Drums" 0.0  1 1
-i "Drums" 0.0  1 2
-i "Drums" 0.5  1 2
-i "Drums" 0.5  1 1
-i "Drums" 1.0  1 2
-i "Drums" 1.0  1 2
-i "Drums" 1.5  1 1
-i "Drums" 2.0  1 1
-i "Drums" 3.0  1 2
-i "Drums" 4.0  1 1
-i "Drums" 4.5  1 2
-i "Drums" 5.5  1 1
-i "Drums" 6.0  1 2
-i "Drums" 6.0  1 2
-i "Drums" 6.5  1 1
-i "Drums" 6.0  1 1
-
-i "Drums" 0.0  0.5 3
-i "Drums" 0.5  0.5 3
-i "Drums" 1.0  0.5 3
-i "Drums" 1.5  0.5 3
-i "Drums" 2.0  0.5 3
-i "Drums" 2.5  0.5 3
-i "Drums" 3.0  0.5 3
-i "Drums" 3.5  0.5 3
-i "Drums" 4.0  0.5 3
-i "Drums" 4.5  0.5 3
-i "Drums" 5.0  0.5 3
-i "Drums" 5.5  0.5 3
-i "Drums" 6.0  0.5 3
-i "Drums" 6.5  0.5 3
-i "Drums" 7.0  0.5 3
-i "Drums" 7.5  0.5 3
-i 4 2.5  0.1 3
-i 4 3.0  0.2 1
-i 4 3.5  0.2 3
-i 4 4.25  0.1 2
-i 4 4.5  0.2 3
-i 4 4.75  0.2 3
-i 4 5.0  0.2 3
-
 ; ===================================================================
 ; BASS LINE (Distorted Driving Synth)
 ; p4 = MIDI Pitch, p5 = Velocity/Amp
 ; ===================================================================
-i "Bass" 0.0 0.5 0.5 0.8
-i 1 0.5 0.4 26 0.3
-i 1 1.0 0.4 26 0.3
-i 1 1.5 0.4 26 0.3
-i 1 2.0 0.4 26 0.3
-i 1 2.5 0.4 26 0.3
-i 1 3.0 0.4 24 0.3
-i 1 3.5 0.4 22 0.3
-i 1 4.0 0.4 26 0.3
-i 1 4.5 0.4 28 0.3
-i 1 5.0 0.4 24 0.3
+i 1 0.0 2 12 0.1
+i 1 0.5 0.4 26 .
+i 1 1.0 0.4 26 .
+i 1 1.5 0.4 26 .
+i 1 2.0 0.4 26 .
+i 1 2.5 0.4 26 .
+i 1 3.0 0.4 24 .
+i 1 3.5 0.4 22 .
+i 1 4.0 0.4 26 .
+i 1 4.5 0.4 28 .
+i 1 5.0 0.4 24 .
+
+i 2 0.0 1 1 
+i 2 0.0 . 2
+i 2 0.5 . 3
+i 2 0.5 . 3
+i 2 1.0 . 2
+i 2 1.0 . 3
+i 2 1.5 . 1
+i 2 2.0 . 3
+i 2 3.0 . 2
+i 2 3.5 . 1
+i 2 4.0 . 3
+i 2 4.0 . 2
+i 2 4.5 . 3
+i 2 5.0 . 3
+i 2 5.0 . 1
+i 2 5.5 . 1
+i 2 6.0 . 3
+i 2 6.0 . 2
+i 2 6.5 . 3
+i 2 7.0 . 2
+i 2 7.0 . 2
+i 2 7.0 . 3
+
+i 2 5.25 0.25 3
+i 2 5.50  .  3
+i 2 5.75  .  3
+i 2 6.0   .  3
+i 2 6.25  .  3
+i 2 6.50  .  3
+i 2 6.75  .  3
+
 ; ===================================================================
 ; PAD / VOX
 ; ===================================================================
@@ -166,11 +157,23 @@ i 3 0.0 3.8 60
 i 3 0.0 3.8 63
 i 3 0.0 3.8 67
 
+i 4 2.5  0.1 3
+i 4 3.0  0.2 1
+i 4 3.5  0.2 3
+i 4 4.25  0.1 2
+i 4 4.5  0.2 3
+i 4 4.75  0.2 3
+i 4 5.0  0.2 3
+
 s
 e
 
 </CsScore>
 </CsoundSynthesizer>
+
+
+
+
 
 
 

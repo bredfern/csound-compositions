@@ -204,7 +204,7 @@ endin
 
 </CsInstruments>
 <CsScore>
-r100
+r 2
 ; Set global tempo to 160 BPM
 t 0 60
 
@@ -215,6 +215,7 @@ i 99 0 25
 
 ; Measure 1: Alternating trill
 i 1 0 2 0.34 183
+
 i 1 2 1 0.34 173
 i 1 4 2 0.34 163
 i 1 6 1 0.34 133
@@ -256,6 +257,10 @@ e
 </CsScore>
 
 </CsoundSynthesizer>
+
+
+
+
 
 
 
