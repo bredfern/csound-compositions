@@ -24,13 +24,13 @@ iminfreq =        20
 aSig     wgbow    kamp,kfreq,kpres,krat,kvibf,kvibamp,gisine,iminfreq
 aSig     butlp     aSig,2000
 aSig     pareq    aSig,80,6,0.707
-         outs     aSig,aSig
+         out      aSig,aSig
 gaSend   =        gaSend + aSig/3
  endin
 
  instr 2 ; reverb
 aRvbL,aRvbR reverbsc gaSend,gaSend,0.99,8000
-            outs     aRvbL,aRvbR
+            out     aRvbL,aRvbR
             clear    gaSend
  endin
 
@@ -72,7 +72,7 @@ instr 3 ; Rain Simulator with Wind Gusts
     aoutL = arain_wash_L + adrops_L
     aoutR = arain_wash_R + adrops_R
 
-    outs aoutL, aoutR
+    out aoutL, aoutR
     gaSend   =        gaSend + aoutL/3 + aoutR/3
 endin
 
@@ -96,6 +96,8 @@ i 2 0 480
 i 3 0 30 0.25
 </CsScore>
 </CsoundSynthesizer>
+
+
 
 
 

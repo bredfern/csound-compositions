@@ -8,7 +8,7 @@
 sr = 44100
 ksmps = 32
 nchnls = 2
-0dbfs = 0.25
+0dbfs = 1
 
 ; Seed random generator
 seed 365
@@ -16,7 +16,7 @@ seed 365
 instr 1
     ; Formant pitch contour (rapid pitch jumps mimicking a laugh)
     kLfo lfo 6, 8, 0
-    kPitch = p4 + kLfo + randi:k(30, 10)
+    kPitch = p4 + kLfo + randi:k(30, 1000)
     
     ; FM Synthesis for raspiness
     aMod poscil kPitch * 2.5, kPitch * 1.5
@@ -114,6 +114,8 @@ i 3 15.0 8.0 248
 e
 </CsScore>
 </CsSynthesizer>
+
+
 
 
 

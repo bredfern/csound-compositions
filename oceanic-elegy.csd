@@ -36,7 +36,7 @@ instr 1 ; Conch Shell Waveguide Physical Model
     
     ; Subtle lip-aperture air noise
     aNoise = noise(iAmp * 0.012, 0)
-    aBreath = reson(aNoise, 1024, 500)
+    aBreath = reson(aNoise, 12, 1000)
     
     aSignal = aBrass + aBreath * 5
     
@@ -118,7 +118,7 @@ instr 3
   ; Gentle panning
   kpan lfo 0.2, 0.07, 0
   outs amix * kpan, amix * kpan
-  gaSend = gaSend + (amix * 0.5)
+  gaSend = gaSend + (amix * 0.25)
 endin
 
 instr 4 ; Whale Call Synthesis
@@ -256,6 +256,8 @@ e
 </CsScore>
 
 </CsoundSynthesizer>
+
+
 
 
 

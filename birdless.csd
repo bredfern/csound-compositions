@@ -51,7 +51,7 @@ kamp     =        0.2
 kfreq    =        p4 * rnd(0.9)
 kpres    =        rnd(0.9)
 krat     rspline  0.006,0.988,0.1,0.4
-kvibf    =        4.5 + rnd(10)
+kvibf    =        4.5 + rnd(100)
 kvibamp  =        0.01
 iminfreq =        100
 aSig     wgbow    kamp,kfreq,kpres,krat,kvibf,kvibamp,gisine,iminfreq
@@ -150,6 +150,12 @@ e
 
 </CsScore>
 </CsoundSynthesizer>
+
+
+
+
+
+
 
 
 
