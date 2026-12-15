@@ -18,7 +18,7 @@ massign 1, -1; prevent triggering of instrument with MIDI
 
 instr Lethal
     kMode = 0
-    kTempo = 3
+    kTempo = rnd(100) 
     kNote, kTrigger midiarp kTempo
     kFilterFreq lfo 200, 0.05, 1
 
