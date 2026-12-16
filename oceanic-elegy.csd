@@ -118,7 +118,7 @@ instr 3
   ; Gentle panning
   kpan lfo 0.2, 0.07, 0
   outs amix * kpan, amix * kpan
-  gaSend = gaSend + (amix * 0.25)
+  gaSend = gaSend + (amix * 0.125)
 endin
 
 instr 4 ; Whale Call Synthesis
